@@ -282,17 +282,24 @@ class BaseElementTest extends FunctionalTest
 
     public function testGetContentForSearchIndexWithoutController()
     {
-        $area = ElementalArea::create();
-        $area->write();
-        $page = TestPage::create([
-            'Title' => 'Indexed page',
-            'ElementalAreaID' => $area->ID,
-        ]);
-        $page->write();
-        $element = TestRequestDependentElement::create(['ParentID' => $area->ID]);
-        $element->write();
+        $element = $this->createRequestDependentElementOnPage('Indexed page');
 
-        $this->assertSame('Rendered on Indexed page', $this->getContentForSearchIndexWithoutController($element));
+        $this->assertSame(
+            'Rendered on Indexed page at [indexed-page]',
+            $this->getContentForSearchIndexWithoutController($element)
+        );
+    }
+
+    public function testGetContentForSearchIndexWithoutControllerOnNestedPage()
+    {
+        $parent = TestPage::create(['Title' => 'Parent page']);
+        $parent->write();
+        $element = $this->createRequestDependentElementOnPage('Child page', $parent->ID);
+
+        $this->assertSame(
+            'Rendered on Child page at [parent-page/child-page]',
+            $this->getContentForSearchIndexWithoutController($element)
+        );
     }
 
     public function testGetContentForSearchIndexWithoutControllerOrPage()
@@ -300,7 +307,25 @@ class BaseElementTest extends FunctionalTest
         $element = TestRequestDependentElement::create();
         $element->write();
 
-        $this->assertSame('Rendered on no page', $this->getContentForSearchIndexWithoutController($element));
+        $this->assertSame('Rendered on no page at []', $this->getContentForSearchIndexWithoutController($element));
+    }
+
+    /**
+     * Creates a request-dependent element on a new page
+     */
+    private function createRequestDependentElementOnPage(string $title, int $parentID = 0): TestRequestDependentElement
+    {
+        $area = ElementalArea::create();
+        $area->write();
+        $page = TestPage::create([
+            'Title' => $title,
+            'ParentID' => $parentID,
+            'ElementalAreaID' => $area->ID,
+        ]);
+        $page->write();
+        $element = TestRequestDependentElement::create(['ParentID' => $area->ID]);
+        $element->write();
+        return $element;
     }
 
     /**

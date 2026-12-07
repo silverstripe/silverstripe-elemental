@@ -562,10 +562,14 @@ JS
         $controller = null;
         if (!Controller::curr()) {
             $page = $this->getPage();
-            $controller = $page instanceof SiteTree
-                ? ModelAsController::controller_for($page)
-                : Controller::create();
-            $request = new HTTPRequest('GET', '/');
+            if ($page instanceof SiteTree) {
+                $controller = ModelAsController::controller_for($page);
+                $url = $page->RelativeLink();
+            } else {
+                $controller = Controller::create();
+                $url = '/';
+            }
+            $request = new HTTPRequest('GET', $url);
             $request->setSession(new Session([]));
             $controller->setRequest($request);
             $controller->pushCurrent();
