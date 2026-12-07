@@ -15,9 +15,11 @@ use DNADesign\Elemental\Tests\Src\TestDataObjectWithCMSEditLink;
 use DNADesign\Elemental\Tests\Src\TestMultipleHtmlFieldsElement;
 use DNADesign\Elemental\Tests\Src\TestPage;
 use DNADesign\Elemental\Tests\Src\TestPreviewableDataObjectWithLink;
+use DNADesign\Elemental\Tests\Src\TestRequestDependentElement;
 use InvalidArgumentException;
 use Page;
 use ReflectionClass;
+use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\FunctionalTest;
@@ -52,6 +54,7 @@ class BaseElementTest extends FunctionalTest
         TestElementDataObject::class,
         TestMultipleHtmlFieldsElement::class,
         TestPreviewableDataObjectWithLink::class,
+        TestRequestDependentElement::class,
     ];
 
     public function testSimpleClassName()
@@ -275,6 +278,52 @@ class BaseElementTest extends FunctionalTest
         // Content should be updated by the extension
         $this->assertEquals('This is the updated content.', $element->getContentForSearchIndex());
         ElementContent::remove_extension(TestContentForSearchIndexExtension::class);
+    }
+
+    public function testGetContentForSearchIndexWithoutController()
+    {
+        $area = ElementalArea::create();
+        $area->write();
+        $page = TestPage::create([
+            'Title' => 'Indexed page',
+            'ElementalAreaID' => $area->ID,
+        ]);
+        $page->write();
+        $element = TestRequestDependentElement::create(['ParentID' => $area->ID]);
+        $element->write();
+
+        $this->assertSame('Rendered on Indexed page', $this->getContentForSearchIndexWithoutController($element));
+    }
+
+    public function testGetContentForSearchIndexWithoutControllerOrPage()
+    {
+        $element = TestRequestDependentElement::create();
+        $element->write();
+
+        $this->assertSame('Rendered on no page', $this->getContentForSearchIndexWithoutController($element));
+    }
+
+    /**
+     * Gets the element's search content with the test's controllers removed,
+     * and checks that no controller is left behind
+     */
+    private function getContentForSearchIndexWithoutController(BaseElement $element): string
+    {
+        $controllers = [];
+        while ($controller = Controller::curr()) {
+            $controllers[] = $controller;
+            $controller->popCurrent();
+        }
+
+        try {
+            $content = $element->getContentForSearchIndex();
+            $this->assertNull(Controller::curr());
+            return $content;
+        } finally {
+            foreach (array_reverse($controllers) as $controller) {
+                $controller->pushCurrent();
+            }
+        }
     }
 
     public static function getElementAnchorDataProvider(): array
