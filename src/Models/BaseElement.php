@@ -9,9 +9,12 @@ use DNADesign\Elemental\Extensions\TopPageElementExtension;
 use Exception;
 use InvalidArgumentException;
 use SilverStripe\CMS\Controllers\CMSPageEditController;
+use SilverStripe\CMS\Controllers\ModelAsController;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
+use SilverStripe\Control\HTTPRequest;
+use SilverStripe\Control\Session;
 use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\DropdownField;
@@ -554,8 +557,32 @@ JS
      */
     public function getContentForSearchIndex(): string
     {
+        // Renders through the page's controller with an empty session when there is no request,
+        // such as a queued job, search indexing, etc, since block templates and forms may need both
+        $controller = null;
+        if (!Controller::curr()) {
+            $page = $this->getPage();
+            if ($page instanceof SiteTree) {
+                $controller = ModelAsController::controller_for($page);
+                $url = $page->RelativeLink();
+            } else {
+                $controller = Controller::create();
+                $url = '/';
+            }
+            $request = new HTTPRequest('GET', $url);
+            $request->setSession(new Session([]));
+            $controller->setRequest($request);
+            $controller->pushCurrent();
+        }
+
+        try {
+            $html = $this->forTemplate();
+        } finally {
+            $controller?->popCurrent();
+        }
+
         // Strips tags but be sure there's a space between words.
-        $content = trim(strip_tags(str_replace('<', ' <', $this->forTemplate() ?? '') ?? ''));
+        $content = trim(strip_tags(str_replace('<', ' <', $html) ?? ''));
         // Allow projects to update indexable content of third-party elements.
         $this->extend('updateContentForSearchIndex', $content);
         return $content;

@@ -17,6 +17,7 @@ if (typeof(ss) === 'undefined' || typeof(ss.i18n) === 'undefined') {
     "ElementArchiveAction.DUPLICATE_PERMISSION_DENY": "Duplicazione, permessi insufficienti",
     "ElementEditForm.ERROR_NOTIFICATION": "Errore durante la visualizzazione del modulo di modifica per questo blocco",
     "ElementHeader.BROKEN": "Questo elemento è di tipo obsoleto {type}.",
+    "ElementHeader.DRAG_HANDLE": "Riordina blocco",
     "ElementHeader.EXPAND": "Mostra campi modificabili",
     "ElementHeader.NOTITLE": "Blocco {type} senza titolo",
     "ElementHeader.STATE_DRAFT": "L'articolo non è stato ancora pubblicato",

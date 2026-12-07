@@ -2053,16 +2053,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@silverstripe/eslint-config@npm:^2":
-  version: 2.0.0
-  resolution: "@silverstripe/eslint-config@npm:2.0.0"
+"@silverstripe/eslint-config@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "@silverstripe/eslint-config@npm:2.1.0"
   dependencies:
     eslint-config-airbnb: "npm:^19.0.4"
     eslint-config-airbnb-base: "npm:^15.0.0"
     eslint-plugin-import: "npm:^2.26.0"
     eslint-plugin-jsx-a11y: "npm:^6.6.1"
     eslint-plugin-react: "npm:^7.31.10"
+    eslint-plugin-react-hooks: "npm:^4.3.0"
     eslint-webpack-plugin: "npm:^3.2.0"
+    postcss: "npm:^8.4.29"
     stylelint-config-recommended: "npm:^14.0.0"
     stylelint-config-recommended-scss: "npm:^14.0.0"
     stylelint-config-sass-guidelines: "npm:^11.1.0"
@@ -2071,7 +2073,8 @@ __metadata:
   peerDependencies:
     eslint: ^8.26.0
     stylelint: ~16.12.0
-  checksum: 10c0/aed239c108063703ae06bdccd82bf121141f9170dcf66ac8a5c2b9853643eedb112f155f29dc086245ea2ee8691f9716335dc08d59877f779d29b86e983f5d8b
+    webpack: ^5.0.0
+  checksum: 10c0/bec3da51ab520927199cfbb84b8067d05d3a19a088bcdbad155325c9f50e4c530c0a2c98f8adb6d200c4a17171dbb70ad918b66c6676da32e9081b083163a288
   languageName: node
   linkType: hard
 
@@ -4217,6 +4220,15 @@ __metadata:
   peerDependencies:
     eslint: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9
   checksum: 10c0/d93354e03b0cf66f018d5c50964e074dffe4ddf1f9b535fa020d19c4ae45f89c1a16e9391ca61ac3b19f7042c751ac0d361a056a65cbd1de24718a53ff8daa6e
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-react-hooks@npm:^4.3.0":
+  version: 4.6.2
+  resolution: "eslint-plugin-react-hooks@npm:4.6.2"
+  peerDependencies:
+    eslint: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0-0
+  checksum: 10c0/4844e58c929bc05157fb70ba1e462e34f1f4abcbc8dd5bbe5b04513d33e2699effb8bca668297976ceea8e7ebee4e8fc29b9af9d131bcef52886feaa2308b2cc
   languageName: node
   linkType: hard
 
@@ -6668,12 +6680,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:^3.3.17":
-  version: 3.3.18
-  resolution: "nanoid@npm:3.3.18"
+"nanoid@npm:^3.3.20":
+  version: 3.3.20
+  resolution: "nanoid@npm:3.3.20"
   bin:
     nanoid: bin/nanoid.cjs
-  checksum: 10c0/b994b4e396730f8be2520923284e2040d61eaee55cc6d4935ef6d38d34bafdc46133eda4d3faea5073bda545aa6079d82b886caeac5c731cf9ac18bcc1301425
+  checksum: 10c0/856e8bf3bddb959d65997bd94908be030dbc5e6ed88fb3af2a638e51d1938f4d4f454c7c7231aba340775224f88b8cfd3ce1693c70471bfd05f5b6a2227c0c1e
   languageName: node
   linkType: hard
 
@@ -7237,14 +7249,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.2.14, postcss@npm:^8.4.18, postcss@npm:^8.4.33, postcss@npm:^8.4.49":
-  version: 8.5.26
-  resolution: "postcss@npm:8.5.26"
+"postcss@npm:^8.2.14, postcss@npm:^8.4.18, postcss@npm:^8.4.29, postcss@npm:^8.4.33, postcss@npm:^8.4.49":
+  version: 8.5.34
+  resolution: "postcss@npm:8.5.34"
   dependencies:
-    nanoid: "npm:^3.3.17"
+    nanoid: "npm:^3.3.20"
     picocolors: "npm:^1.1.1"
-    source-map-js: "npm:^1.2.1"
-  checksum: 10c0/2bdafc00d96bd57b6649a52e458864a4bf58ee56cfdbe4aea1472b5cccc127e6c1ad653bd0bec50d211e650eb0b9270c80e1e72aff2e2fa40d9e7363234d6e43
+    source-map-js: "npm:^1.2.4"
+  checksum: 10c0/8345019777ceeda8c4a9b8c3155840b591ebb63e1b659762f9ea88f897b3d29dd1d0915fca9359704a515b6d49c3a0761ec77a13d469090979c3b405699960d0
   languageName: node
   linkType: hard
 
@@ -8021,11 +8033,12 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "silverstripe-elemental@workspace:."
   dependencies:
+    "@babel/core": "npm:^7.23.9"
     "@dnd-kit/core": "npm:^6.3.1"
     "@dnd-kit/modifiers": "npm:^9.0.0"
     "@dnd-kit/sortable": "npm:^10.0.0"
     "@popperjs/core": "npm:^2.11.6"
-    "@silverstripe/eslint-config": "npm:^2"
+    "@silverstripe/eslint-config": "npm:^2.1.0"
     "@silverstripe/webpack-config": "npm:^3.4.0"
     "@testing-library/dom": "npm:^10.4.0"
     "@testing-library/react": "npm:^16.1.0"
@@ -8088,6 +8101,13 @@ __metadata:
   version: 1.2.1
   resolution: "source-map-js@npm:1.2.1"
   checksum: 10c0/7bda1fc4c197e3c6ff17de1b8b2c20e60af81b63a52cb32ec5a5d67a20a7d42651e2cb34ebe93833c5a2a084377e17455854fee3e21e7925c64a51b6a52b0faf
+  languageName: node
+  linkType: hard
+
+"source-map-js@npm:^1.2.4":
+  version: 1.3.0
+  resolution: "source-map-js@npm:1.3.0"
+  checksum: 10c0/c74634dba914a96d6da21a7adb0a9830f5c42d23e9f63ab7d07d13c1668ea152544ae5ea84de0b111e8c7f1830beb6293587c5649c7e896cb06743b23aba4545
   languageName: node
   linkType: hard
 
