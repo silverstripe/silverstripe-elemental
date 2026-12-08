@@ -17,6 +17,7 @@ if (typeof(ss) === 'undefined' || typeof(ss.i18n) === 'undefined') {
     "ElementArchiveAction.DUPLICATE_PERMISSION_DENY": "Geen rechten om te dupliceren",
     "ElementEditForm.ERROR_NOTIFICATION": "Fout bij het laten zien van het bewerkformulier van dit blok",
     "ElementHeader.BROKEN": "Dit element is van het verouderde type {type}.",
+    "ElementHeader.DRAG_HANDLE": "Volgorde aanpassen",
     "ElementHeader.EXPAND": "Toon bewerkbare velden",
     "ElementHeader.NOTITLE": "Nieuw: {type}",
     "ElementHeader.STATE_DRAFT": "Item is nog niet gepubliceerd",
