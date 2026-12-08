@@ -54,9 +54,9 @@ Feature: Blocks are validated when saving blocks on a non-page dataobject
     # Check that that client side validation for RequiredFieldsValidator has been disabled
     # and that an error response triggers a single validation error toast
     When I press the "Save" button
-    When I click on the ".toast__close" element
     Then I should see a "Validation Error" error toast
-    Then I should not see a ".toast__close" element
+    When I click on the ".toast:not(.toast--dismissing) .toast__close" element
+    Then I should not see a ".toast:not(.toast--dismissing) .toast__close" element
     Then I should see "Title cannot be x"
     And I scroll to the top of the edit form panel
     Then I should see "\"Title\" is required"
@@ -69,10 +69,10 @@ Feature: Blocks are validated when saving blocks on a non-page dataobject
     # Only one success toast should show for the valid block,
     # We should see a failure toast for the invalid parent object
     Then I should see a "Saved 'Valid block two' successfully" success toast
-    When I click on the ".toast__close" element
+    When I click on the ".toast:not(.toast--dismissing) .toast__close" element
     Then I should see a "Validation Error" error toast
-    When I click on the ".toast__close" element
-    Then I should not see a ".toast__close" element
+    When I click on the ".toast:not(.toast--dismissing) .toast__close" element
+    Then I should not see a ".toast:not(.toast--dismissing) .toast__close" element
 
     # Provide a valid value for the RequiredFieldsValidator test
     # The parent object will save after this is resolved
@@ -82,7 +82,7 @@ Feature: Blocks are validated when saving blocks on a non-page dataobject
 
     # Now should see 2x success toast messages, one for the block, the other for the parent object
     Then I should see a "Saved 'Valid block one' successfully" success toast
-    When I click on the ".toast__close" element
+    When I click on the ".toast:not(.toast--dismissing) .toast__close" element
     Then I should see a "Saved Multi Elemental Behat Test Object "Blocks Object" successfully." success toast
-    When I click on the ".toast__close" element
-    Then I should not see a ".toast__close" element
+    When I click on the ".toast:not(.toast--dismissing) .toast__close" element
+    Then I should not see a ".toast:not(.toast--dismissing) .toast__close" element
