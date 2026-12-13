@@ -24,7 +24,7 @@ Feature: Blocks are validated when non-inline saving blocks
     When I press the "Save" button
     Then I should see "\"My page\" is required" in the "#message-Form_ItemEditForm_MyPageID" element
     And I click on the "#Form_ItemEditForm_MyPageID" element
-    And I click on the ".ss-searchable-dropdown-field__option:nth-of-type(2)" element
+    And I click on the "div.ss-searchable-dropdown-field__option:nth-of-type(2)" element
 
     # Related has_one RequiredFieldsValidator without ID suffix (MyFile)
     Then I should see "\"My file\" is required" in the "#message-Form_ItemEditForm_MyFile" element

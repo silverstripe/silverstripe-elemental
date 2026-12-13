@@ -180,7 +180,7 @@ Feature: View types of elements in an area on a page
     Then I should see a "Published Page "Blocky"" success toast
     And I wait for 1 seconds
     # Note that :nth-of-type() selectors are x2 what you'd expect them to be, (2) is the 1st block
-    Then I should not see a ".element-editor__element:nth-of-type(2) .badge" element
+    Then I should not see a "div.element-editor__element:nth-of-type(2) .badge" element
     # Assert the order is correct
     Then the element order should be "Block 1,Block 2"
     # Tab to the drag handle of the first block
@@ -196,9 +196,9 @@ Feature: View types of elements in an area on a page
     When I press the "Space" key globally
     Then the element order should be "Block 2,Block 1"
     # Note that :nth-of-type() selectors are x2 what you'd expect them to be, (4) is the 2nd block
-    And I should see a ".element-editor__element:nth-of-type(4) .badge.status-modified" element
+    And I should see a "div.element-editor__element:nth-of-type(4) .badge.status-modified" element
     # Note that :nth-of-type() selectors are x2 what you'd expect them to be, (2) is the 1st block
-    And I should not see a ".element-editor__element:nth-of-type(2) .badge" element
+    And I should not see a "div.element-editor__element:nth-of-type(2) .badge" element
     # Move the element with enter
     When I press the "Enter" key globally
     When I press the "Up" key globally

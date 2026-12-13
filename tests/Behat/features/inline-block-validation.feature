@@ -18,7 +18,7 @@ Feature: Blocks are validated when inline saving individual blocks
     And I follow "Blocks Page"
     And I click on the caret button for block 1
     And I click on the "#Form_ElementForm_1_PageElements_1_MyPageID" element
-    And I click on the ".ss-searchable-dropdown-field__option:nth-of-type(2)" element
+    And I click on the "div.ss-searchable-dropdown-field__option:nth-of-type(2)" element
     And I click "Choose existing" in the ".uploadfield" element
     And I press the "Back" HTML field button
     And I click on the file named "file1" in the gallery
@@ -82,13 +82,13 @@ Feature: Blocks are validated when inline saving individual blocks
 
   Scenario: Related data validation error with ID suffix (MyPageID)
     When I click on the "#Form_ElementForm_1_PageElements_1_MyPageID" element
-    And I click on the ".ss-searchable-dropdown-field__option:nth-of-type(1)" element
+    And I click on the "div.ss-searchable-dropdown-field__option:nth-of-type(1)" element
     And I press the "View actions" button
     And I click on the ".element-editor__actions-save" element
     Then I should not see a "Saved 'My title'" success toast
     And I should see "\"My page\" is required" in the ".form__validation-message" element
     When I click on the "#Form_ElementForm_1_PageElements_1_MyPageID" element
-    And I click on the ".ss-searchable-dropdown-field__option:nth-of-type(2)" element
+    And I click on the "div.ss-searchable-dropdown-field__option:nth-of-type(2)" element
     And I press the "View actions" button
     And I click on the ".element-editor__actions-save" element
     Then I should see a "Saved 'My title'" success toast
