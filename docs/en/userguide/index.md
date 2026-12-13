@@ -7,14 +7,14 @@ summary: Break up a web page into blocks that allow content like banners, text a
 
 ## Features
 
-- [Creating content blocks](edit_content.md#creating-blocks)
-- [Reordering blocks](edit_content.md#reordering-blocks)
-- [Adding blocks between existing blocks](edit_content.md#adding-between-blocks)
-- [Block state indicators](edit_content.md#state-indicators)
-- [More options](edit_content.md#more-options)
+- [Creating content blocks](01_edit_content.md#creating-blocks)
+- [Reordering blocks](01_edit_content.md#reordering-blocks)
+- [Adding blocks between existing blocks](01_edit_content.md#adding-between-blocks)
+- [Block state indicators](01_edit_content.md#state-indicators)
+- [More options](01_edit_content.md#more-options)
 - [Supported and community block modules](#supported-blocks)
-- [History and rolling back versions](history.md)
-- [Reports](reports.md)
+- [History and rolling back versions](02_history.md)
+- [Reports](03_reports.md)
 
 ## Content blocks overview
 
