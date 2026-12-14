@@ -29,7 +29,7 @@ Feature: Blocks are validated when page saving blocks
     # order for it be submitted on page save
     And I fill in "Lorem" for "My Field" for block 1
     And I click on the "#Form_ElementForm_1_PageElements_1_MyPageID" element
-    And I click on the ".ss-searchable-dropdown-field__option:nth-of-type(2)" element
+    And I click on the "div.ss-searchable-dropdown-field__option:nth-of-type(2)" element
     And I click "Choose existing" in the "#Form_EditForm_ElementalArea1 .uploadfield" element
     And I press the "Back" HTML field button
     And I click on the file named "file1" in the gallery
@@ -45,7 +45,7 @@ Feature: Blocks are validated when page saving blocks
     And I click on the caret button for block 2
     And I fill in "x" for "Title" for block 2
     And I click on the "#Form_ElementForm_2_PageElements_2_MyPageID" element
-    And I click on the ".ss-searchable-dropdown-field__option:nth-of-type(2)" element
+    And I click on the "div.ss-searchable-dropdown-field__option:nth-of-type(2)" element
     And I click "Choose existing" in the "#Form_EditForm_ElementalArea2 .uploadfield" element
     And I press the "Back" HTML field button
     And I click on the file named "file1" in the gallery
